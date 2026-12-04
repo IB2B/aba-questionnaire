@@ -127,6 +127,7 @@ export const UI = {
   // admin
   responses: { it: "Risposte", en: "Responses" },
   allResponses: { it: "Tutte le risposte", en: "All responses" },
+  downloadAnswers: { it: "Scarica (.md)", en: "Download (.md)" },
   noResponsesYet: {
     it: "Nessun cliente ha ancora iniziato il questionario.",
     en: "No clients have started the questionnaire yet.",
