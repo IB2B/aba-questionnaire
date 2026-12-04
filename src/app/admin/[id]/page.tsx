@@ -1,11 +1,12 @@
 import { connection } from "next/server"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Download } from "lucide-react"
 
 import { AppHeader } from "@/components/app-header"
 import { AnswerSummary } from "@/components/questionnaire/answer-summary"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { requireAdmin } from "@/lib/auth"
 import { ui } from "@/lib/i18n"
@@ -55,13 +56,23 @@ export default async function AdminResponsePage({
       <AppHeader profile={profile} />
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
-        <Link
-          href="/admin"
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex items-center gap-1.5 rounded-md text-sm outline-none focus-visible:ring-[3px]"
-        >
-          <ArrowLeft className="size-4" />
-          {ui("allResponses", lang)}
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            href="/admin"
+            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex items-center gap-1.5 rounded-md text-sm outline-none focus-visible:ring-[3px]"
+          >
+            <ArrowLeft className="size-4" />
+            {ui("allResponses", lang)}
+          </Link>
+
+          <Button asChild variant="outline" size="sm">
+            {/* A plain anchor: the route answers with a file, not a page. */}
+            <a href={`/admin/${id}/export`} download>
+              <Download />
+              {ui("downloadAnswers", lang)}
+            </a>
+          </Button>
+        </div>
 
         <div className="mt-6 space-y-2">
           <div className="flex flex-wrap items-center gap-3">

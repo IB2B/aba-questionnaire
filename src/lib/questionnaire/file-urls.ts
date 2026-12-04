@@ -14,7 +14,10 @@ import type { AnswerMap } from "@/lib/supabase/types"
  * Short-lived download links for every uploaded file in a response.
  * The bucket is private, so these signed URLs are the only way in.
  */
-export async function signedFileUrls(answers: AnswerMap): Promise<FileUrls> {
+export async function signedFileUrls(
+  answers: AnswerMap,
+  ttlSeconds: number = SIGNED_URL_TTL_SECONDS
+): Promise<FileUrls> {
   const uploads = Object.entries(answers).flatMap(([id, value]) =>
     value &&
     typeof value === "object" &&
@@ -37,7 +40,7 @@ export async function signedFileUrls(answers: AnswerMap): Promise<FileUrls> {
     uploads.map(async ([id, path]) => {
       const { data } = await supabase.storage
         .from(BRANDING_BUCKET)
-        .createSignedUrl(path, SIGNED_URL_TTL_SECONDS)
+        .createSignedUrl(path, ttlSeconds)
       return [id, data?.signedUrl] as const
     })
   )
